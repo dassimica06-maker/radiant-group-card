@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171313">
+<meta name="description" content="Radiant Group digital visiting card — Suchit Daga.">
+<meta property="og:title" content="Suchit Daga | Radiant Group">
+<meta property="og:description" content="View the Radiant Group digital visiting card and save the contact.">
+<title>Suchit Daga | Radiant Group</title>
+<style>
+:root{color-scheme:dark;--bg:#171313;--panel:#211b19;--rose:#d98b5d;--cream:#f3e7df;--muted:#c8b8ae}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#382c27 0,#171313 58%);color:#f8f1ec;font-family:Inter,Arial,Helvetica,sans-serif}
+main{width:min(960px,100%);margin:auto;padding:34px 18px 48px}
+header{text-align:center;margin-bottom:24px}
+.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#dda17c;margin:0 0 10px}
+h1{font-size:clamp(25px,5vw,38px);font-weight:500;letter-spacing:.01em;margin:0}
+.subtitle{color:var(--muted);font-size:14px;margin:9px 0 0}
+.tabs{display:flex;justify-content:center;gap:10px;margin:22px 0 18px}
+.tab{background:#241d1a;color:#f5e9e1;border:1px solid #77513e;border-radius:999px;padding:11px 22px;font-size:13px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--rose);color:#1a1210;border-color:var(--rose);font-weight:700}
+.artwork{width:min(100%,820px);margin:auto;background:#100e0e;border:1px solid #6d5041;border-radius:3px;box-shadow:0 24px 70px #0009;overflow:hidden}
+.artwork img{display:block;width:100%;height:auto;aspect-ratio:1005/651;object-fit:contain}
+.artwork[hidden]{display:none}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto 0}
+.action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 18px;border-radius:999px;border:1px solid #8e624b;color:#f7eee8;text-decoration:none;background:#241d1a;font-size:13px}
+.action.primary{background:var(--rose);color:#1a1210;border-color:var(--rose);font-weight:700}
+.action:hover,.tab:hover{filter:brightness(1.12)}
+.note{max-width:680px;margin:20px auto 0;text-align:center;color:#b8a9a1;font-size:12px;line-height:1.6}
+footer{text-align:center;color:#8f817a;font-size:11px;margin-top:28px}
+@media(max-width:560px){main{padding:25px 12px 36px}.tabs{margin:18px 0 14px}.tab{flex:1;max-width:150px;padding:12px 10px}.artwork{border-radius:2px}.actions{gap:8px}.action{flex:1 1 42%;padding:12px 8px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="kicker">Radiant Group</p>
+  <h1>Suchit Daga</h1>
+  <p class="subtitle">Digital Visiting Card</p>
+</header>
+
+<nav class="tabs" aria-label="Choose card side">
+  <button class="tab" id="frontTab" type="button" aria-controls="frontPanel" aria-selected="true">Front side</button>
+  <button class="tab" id="backTab" type="button" aria-controls="backPanel" aria-selected="false">Back side</button>
+</nav>
+
+<section class="artwork" id="frontPanel" aria-label="Front side of the business card">
+  <img src="front.jpg" width="1005" height="651" alt="Radiant Group black Art Deco business card front with rose-gold emblem">
+</section>
+<section class="artwork" id="backPanel" aria-label="Back side of the business card" hidden>
+  <img src="back.jpg" width="1005" height="651" alt="Radiant Group cream business card back with Suchit Daga contact details">
+</section>
+
+<div class="actions" aria-label="Contact actions">
+  <a class="action primary" href="tel:+918698386829">Call</a>
+  <a class="action" href="https://wa.me/918698386829" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a class="action" href="mailto:suchitdaga05@gmail.com">Email</a>
+  <button class="action" id="saveContact" type="button">Save contact</button>
+</div>
+
+<p class="note">Tap Front side or Back side to view the original card artwork. Contact details are available through the buttons above. This page contains no analytics or third-party tracking scripts.</p>
+<footer>RADIANT GROUP · DIGITAL VISITING CARD</footer>
+</main>
+<script>
+const frontTab=document.getElementById('frontTab');
+const backTab=document.getElementById('backTab');
+const frontPanel=document.getElementById('frontPanel');
+const backPanel=document.getElementById('backPanel');
+function showSide(side){
+  const front=side==='front';
+  frontPanel.hidden=!front;
+  backPanel.hidden=front;
+  frontTab.setAttribute('aria-selected',String(front));
+  backTab.setAttribute('aria-selected',String(!front));
+}
+frontTab.addEventListener('click',()=>showSide('front'));
+backTab.addEventListener('click',()=>showSide('back'));
+document.getElementById('saveContact').addEventListener('click',()=>{
+  const lines=[
+    'BEGIN:VCARD','VERSION:3.0','FN:Suchit Daga','ORG:Radiant Group',
+    'TEL;TYPE=CELL:+918698386829','EMAIL:suchitdaga05@gmail.com','END:VCARD'
+  ];
+  const blob=new Blob([lines.join('\r\n')+'\r\n'],{type:'text/vcard;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='Suchit-Daga-Radiant-Group.vcf';
+  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>
